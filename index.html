@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Word Pattern Matcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>Word Pattern Matcher</h1>
+      <p class="subtitle">Use <code>?</code> for unknown letters, known letters in exact position</p>
+    </div>
+    <label class="file-btn" for="file-input">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Load wordlist
+    </label>
+    <input type="file" id="file-input" accept=".txt">
+  </div>
+  <div id="load-status" class="load-status"></div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="field">
+      <label for="pattern-input">
+        Pattern
+        <span class="label-hint">e.g. <code>??L?</code> = 4-letter word with L at position 3</span>
+      </label>
+      <input type="text" id="pattern-input" placeholder="e.g. ??L? or C?T"
+        autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="contains-input">
+          Contains letters
+          <span class="label-hint">anywhere in word</span>
+        </label>
+        <input type="text" id="contains-input" placeholder="e.g. AE"
+          autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="excluded-input">
+          Excluded letters
+          <span class="label-hint">not in word</span>
+        </label>
+        <input type="text" id="excluded-input" placeholder="e.g. XZQ"
+          autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <div class="card results-card">
+    <div class="results-header">
+      <strong>Matches</strong>
+      <span id="match-count" class="badge">—</span>
+    </div>
+    <div id="status" class="status">Auto-loading wordlist.txt…</div>
+    <div id="word-grid" class="word-grid"></div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
